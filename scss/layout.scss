@@ -1,0 +1,14 @@
+@import "reset";
+@import "vars";
+
+body {
+  background: $color-black;
+  color: $color-white;
+  font-family: $font-main;
+}
+
+.container {
+  width: calc(100% - 80px);
+  max-width: $container-width;
+  margin: 0 auto;
+}

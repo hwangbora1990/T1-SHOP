@@ -1,9 +1,10 @@
 @import "vars";
 
 body {
-  background: $color-black;
+  // background: $color-black;
   color: $color-white;
   font-family: $font-main;
+  min-height: 2000px;
 }
 
 .container {
@@ -16,6 +17,11 @@ body {
 // =========================== */
 
 .header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
   .top-inner p,
   .top-util a,
   .gnb .menu a,
@@ -25,7 +31,7 @@ body {
   }
 
   width: 100%;
-  background: $color-black;
+  // background: $color-black;
   color: $color-white;
 
   // 상단 로그인 영역
@@ -66,15 +72,23 @@ body {
   }
 
   .header-inner {
-    height: 100px;
+    height: 80px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     position: relative;
+    transition: background 0.3s ease;
+    &.on {
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+    }
   }
 
   /* // 왼쪽 메뉴 */
   .gnb {
+    position: absolute;
+    left: 0;
+
     .menu {
       display: flex;
       align-items: center;
@@ -107,6 +121,8 @@ body {
 
   /* // 오른쪽 메뉴 */
   .header-util {
+    position: absolute;
+    right: 0;
     display: flex;
     align-items: center;
     gap: 28px;
@@ -252,7 +268,7 @@ body {
       }
 
       .language-list {
-        display: none;
+        display: block;
         position: absolute;
         top: 100%;
         left: 0;
@@ -261,22 +277,52 @@ body {
         background: $color-white;
         z-index: 100;
 
+        // 접힌 상태
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(15px);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease,
+          visibility 0.3s;
+
         li {
           a {
             display: block;
-            padding: 9px 18px;
+            width: calc(100% - 18px);
+            box-sizing: border-box;
+            margin: 0 9px;
+            padding: 9px 10px;
             color: $color-black;
             font-size: 14px;
             font-weight: 500;
             white-space: nowrap;
-            transition: color 0.2s;
+            text-align: left;
+            transition: background 0.2s;
+
+            &:hover {
+              background: #f2f2f2;
+            }
           }
         }
 
+        // 펼쳐진 상태
         &.active {
-          display: block;
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
         }
       }
     }
+  }
+}
+.main-visual {
+  width: 100%;
+  position: absolute;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 }
